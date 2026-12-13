@@ -1,8 +1,8 @@
 # dsh-imagegen 交接文档
 
-> 面向后续 Agent / 新开对话。最后更新：2026-11-23。
+> 面向后续 Agent / 新开对话。最后更新：2026-12-13。
 >
-> 运行时版本：**0.7.8**；代码基线：**cb09573**；分支：**main**。
+> 运行时版本：**0.7.9**；代码基线：**本次 0.7.9 提交**；分支：**main**。
 >
 > 本文件是开发交接文档，可能有一笔后续的 `docs:` 提交，代码基线仍以上面的运行时版本/提交为准。
 >
@@ -28,14 +28,14 @@ DSH（DeepSeek Harness）插件：把 OpenAI 风格/任务式生图接口接进�
 | 项 | 值 |
 |---|---|
 | 仓库 | `https://github.com/say007go/dsh-imagegen` |
-| 分支 | `main`，本地有未推送提交，领先 `origin/main` |
-| 版本 | `0.7.8`（`package.json`） |
-| 代码基线 | `cb09573 fix: v0.7.8 - harden COS lazy-load error handling`（本文档的 docs 提交可能在其后） |
-| Tag | 只有 `v0.2.0`～`v0.6.0`；**0.7.x 未打 tag/release** |
+| 分支 | `main`，与 `origin/main` 同步 |
+| 版本 | `0.7.9`（`package.json`） |
+| 代码基线 | `fix: v0.7.9 - support dsh 0.3.x (widen dsh peer ranges)`（本文档的 docs 提交可能在其后） |
+| Tag | `v0.2.0`～`v0.6.0`、`v0.7.9`；0.7.0～0.7.8 未打 tag |
 | 自动化测试 | 无 `tests/`、无 CI |
 | 构建 | 无构建步骤；`lib/client.js` 是手工 `__ModuleLoader__` 模块 |
 | 发布 | 从 GitHub `main` 安装/更新；插件页更新后重启 DSH |
-| 本机 profile 安装版本 | **0.7.3**，落后于当前仓库，需要更新/重装 |
+| 本机 profile 安装版本 | **0.7.8**（`github:` 提交 `0e972b0`），在 DSH 0.3.0-rc.1 上被判 `incompatible-version` 而禁用；需重装 0.7.9 |
 
 安装/更新路径：
 
@@ -238,6 +238,7 @@ with sync_playwright() as p:
 - 0.7.8 更新后的真实生图全链路（本机 profile 仍是 0.7.3）
 - 0.7.8 的 COS 懒加载与缺失依赖分支已用 fake 模块验证；真实 COS 上传/签名仍需凭证环境确认
 - 0.7.8 在真实 DSH profile 的激活与插件页更新流程（当前只做了 fake DSH 模块加载测试）
+- 0.7.9 在真实 DSH 0.3.x profile 上的激活、设置页表单渲染与出图全链路（只做了兼容性判定与 0.3.0-rc.1 接口静态核对）
 - 不同生图站的 `auto`/`openai-sync`/`async-task` 行为
 
 ## 8. 已知问题与 backlog
@@ -274,8 +275,8 @@ with sync_playwright() as p:
 8. **没有自动化测试/CI**
    - 见第 7 节建议；这是目前最值得补的工程项。
 
-9. **0.7.x 没有 tag/release**
-   - 只有 v0.2.0～v0.6.0 tag；安装走 `main`。
+9. **0.7.0～0.7.8 没有 tag/release**
+   - 只有 `v0.2.0`～`v0.6.0` 与 `v0.7.9`；安装走 `main` 或 `v0.7.9`。
    - 需要正式版本时，先更新 CHANGELOG、打 tag、推 tag，再在 GitHub 建 release。
 
 10. **COS 生命周期未配置**

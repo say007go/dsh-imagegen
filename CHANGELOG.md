@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。0.x 阶段：`minor` 表示破坏性变更，`patch` 表示修复。
 
+## [0.7.9] - 2026-12-13
+
+### 修复
+
+- 兼容 DSH 0.3.x：`peerDependencies` 里 `@deepseek-ai/dsh-tools` 与 `@deepseek-ai/dsh-credentials` 的上界由 `<0.3.0-0` 放宽到 `<0.4.0-0`。
+- 此前 DSH 0.3.0-rc.1 会在组合阶段直接以 `incompatible-version` 拒绝加载（bundle 被跳过、插件行被禁用），插件代码完全没有执行；用户侧表现为“把 DSH 升到 0.3 后插件消失了”。
+- 已对照 DSH 0.3.0-rc.1 源码核对该插件用到的接口：`defineTool`（参数简写与 `output.schema`/`render`）、`ctx.tools.register`、`ctx.credentials.resolve`、`ctx.workingDirectory.ensure`、`attachments.imageHostPath`、`ctx.configForms`、`plugins.bundle.config` 槽位、`__ModuleLoader__.load`，均未变更；并用 0.3.0-rc.1 的 `defineTool` 实跑了本插件的参数与输出 schema，转换结果无差异。
+- 未改动任何运行逻辑、配置字段和界面文案。
+
 ## [0.7.8] - 2026-11-17
 
 ### 修复
