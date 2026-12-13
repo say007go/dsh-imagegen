@@ -2,7 +2,7 @@
 
 > 面向后续 Agent / 新开对话。最后更新：2026-12-13。
 >
-> 运行时版本：**0.7.9**；代码基线：**本次 0.7.9 提交**；分支：**main**。
+> 运行时版本：**0.7.9**；代码基线：**e53c041**；分支：**main**。
 >
 > 本文件是开发交接文档，可能有一笔后续的 `docs:` 提交，代码基线仍以上面的运行时版本/提交为准。
 >
@@ -30,7 +30,7 @@ DSH（DeepSeek Harness）插件：把 OpenAI 风格/任务式生图接口接进�
 | 仓库 | `https://github.com/say007go/dsh-imagegen` |
 | 分支 | `main`，与 `origin/main` 同步 |
 | 版本 | `0.7.9`（`package.json`） |
-| 代码基线 | `fix: v0.7.9 - support dsh 0.3.x (widen dsh peer ranges)`（本文档的 docs 提交可能在其后） |
+| 代码基线 | `e53c041 fix: v0.7.9 - support dsh 0.3.x (widen dsh peer ranges)`（本文档的 docs 提交可能在其后） |
 | Tag | `v0.2.0`～`v0.6.0`、`v0.7.9`；0.7.0～0.7.8 未打 tag |
 | 自动化测试 | 无 `tests/`、无 CI |
 | 构建 | 无构建步骤；`lib/client.js` 是手工 `__ModuleLoader__` 模块 |
