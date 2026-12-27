@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。0.x 阶段：`minor` 表示破坏性变更，`patch` 表示修复。
 
+## [0.7.10] - 2026-12-27
+
+### 修复
+
+- 兼容 DSH 0.4.0-rc.1：新增 `engines.dsh: ">=0.2.1-rc.1 <0.5.0-0"`，并把 `@deepseek-ai/dsh-tools`、`@deepseek-ai/dsh-credentials` 的 peer 上界由 `<0.4.0-0` 放宽到 `<0.5.0-0`。
+- 此前 DSH 0.4.0-rc.1 在组合阶段以 `incompatible-version` 拒绝加载，插件代码完全没有执行；用户侧表现为“插件显示不兼容、需要升级 DSH 才能用，而 DSH 已是最新”。
+- 版本门禁的实际实现是 `dsh-app-boot` 里的 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })`，且声明了 `engines.dsh` 时它单独决定、peer 范围不再参与。用该 matcher 实测：新范围接受 `0.2.1-rc.1`、`0.3.0-rc.1`、`0.4.0-rc.1`、`0.4.1`，拒绝 `0.5.0-rc.1`；旧范围对 `0.4.0-rc.1` 返回 false（与线上现象一致）。
+- 已对照 DSH 0.4.0-rc.1 源码核对该插件用到的全部接口，均未变更：`defineTool`（`parameters` 简写与 `output.schema` 内联 `required`）、`ctx.tools.register`、`ctx.credentials.resolve` 与 `credentialRef`、`ctx.workingDirectory.ensure`、`attachments.*`、`ctx.configForms.get/whileServed/describe`、`ConfigForm.mutate` 的 `SettingsPathOpView` 结构、`SettingsNamespaceView.secrets`、`plugins.bundle.config` 槽位与 `__ModuleLoader__.load` 工厂格式。
+- 未改动任何运行逻辑、配置字段和界面文案。
+
 ## [0.7.9] - 2026-12-13
 
 ### 修复
